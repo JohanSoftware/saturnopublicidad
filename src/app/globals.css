@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+:root {
+  --brand-yellow: #ffd400;
+  --brand-yellow-dim: #e0b800;
+  --brand-black: #0a0a0b;
+  --brand-black-soft: #131315;
+  --brand-black-elevated: #1b1b1e;
+  --brand-white: #fafaf8;
+  --brand-line: rgba(250, 250, 248, 0.1);
+
+  --header-height: 4.5rem;
+}
+
+@theme inline {
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-yellow-dim: var(--brand-yellow-dim);
+  --color-brand-black: var(--brand-black);
+  --color-brand-black-soft: var(--brand-black-soft);
+  --color-brand-black-elevated: var(--brand-black-elevated);
+  --color-brand-white: var(--brand-white);
+  --font-display: var(--font-outfit);
+  --font-body: var(--font-inter);
+}
+
+* {
+  border-color: var(--color-brand-line);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+}
+
+body {
+  background: var(--brand-black);
+  color: var(--brand-white);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--brand-yellow);
+  color: var(--brand-black);
+}
+
+/* Foco visible accesible en toda la app */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--brand-yellow);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Scrollbar sutil para filtros con overflow horizontal */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/*
+ * Seguridad de contenido animado (ver reglas 24 y 42 del brief):
+ * Framer Motion calcula el estilo "initial" (p.ej. opacity: 0) de forma
+ * sincrona, incluso durante el render en servidor. Si JavaScript no llega
+ * a ejecutarse en el navegador del usuario, ese estilo inline quedaria
+ * "congelado" y el contenido nunca aparecería.
+ *
+ * Para evitarlo: el <html> solo recibe la clase "js" cuando el script de
+ * arranque se ejecuta en el navegador (ver layout.tsx, Script
+ * beforeInteractive). Mientras esa clase no exista, forzamos visibilidad
+ * total en cualquier elemento animado, ganandole incluso al estilo
+ * inline gracias a !important.
+ */
+html:not(.js) [data-animate] {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
