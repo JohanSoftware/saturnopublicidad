@@ -92,7 +92,7 @@ export default function Footer() {
           <p>
             © {year} {site.name}. Todos los derechos reservados.
           </p>
-          <p>Diseño y desarrollo por </p>
+          <p>Diseño y desarrollo por JohanSoftware.</p>
         </div>
       </div>
     </footer>
